@@ -1,0 +1,36 @@
+# Boot-chain build identities (from contents.xml)
+<name>asic</name>
+<name>common</name>
+<name>modem</name>
+<product_name>MSM8905.LF.1.3.1</product_name>
+<hlos_type cmm_var="HLOS_TYPE">LF</hlos_type>
+<name>common</name>
+<chipset>msm8905</chipset>
+<build_id>MSM8905.LF.1.3.1-13132-STD.PROD-1.334210.2.345022.1</build_id>
+<name>apps</name>
+<chipset>msm8905</chipset>
+<build_id>LF.BR.1.2.8.c2-14300-8x09.0-1.334210.1.345022.1</build_id>
+<name>modem</name>
+<chipset>msm8905</chipset>
+<build_id>MPSS.JO.3.0.c4-00114-8909_GEN_PACK-1.334210.4</build_id>
+<name>boot</name>
+<chipset>msm8905</chipset>
+<build_id>BOOT.BF.3.1.2.c2.2-00016-M8909AAAAANAZB-1</build_id>
+<name>tz</name>
+<chipset>msm8905</chipset>
+<build_id>TZ.BF.4.0.9-00057-M8909AAAAANAZT-1</build_id>
+<name>rpm</name>
+<chipset>msm8905</chipset>
+<build_id>RPM.BF.2.1.1.c5-00004-M8909AAAAANAZR-2</build_id>
+<name>wcnss</name>
+<chipset>msm8905</chipset>
+<build_id>CNSS.PR.2.0.2.c3.1-00038-M8909BAAAANAZW-1</build_id>
+<name>fatgen</name>
+<name>fatadd</name>
+<name>pil-splitter.py</name>
+<name>ptool</name>
+<name>msp</name>
+<name>checksparse</name>
+<name>trace32</name>
+<name>qpst</name>
+<name>qxdm</name>

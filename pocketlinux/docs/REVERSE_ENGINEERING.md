@@ -383,3 +383,191 @@ a custom kernel can boot (test-key/unlocked) or the target must change
 (production-fused).
 
 No device was modified during this work; all original artifacts remain intact.
+
+---
+
+# Part II — Boot-chain images, signing, and the flash procedure
+
+Second pass over the bundle: the individual boot-chain images (`sbl1`, `tz`,
+`rpm`, `devcfg`, `cmnlib`, `keymaster`), the master metadata (`contents.xml`),
+the sectools signing/fuse configuration, the recovery image, and the flash map.
+
+## 13. Build identities (`contents.xml`)
+
+The bundle is a complete Qualcomm "LF" (Linux/Android feature-phone) release for
+`msm8905`. Master metadata (`contents.xml`) reports one build per subsystem
+**[VERIFIED]**:
+
+| Subsystem | Build ID | Role |
+| --- | --- | --- |
+| product | `MSM8905.LF.1.3.1` (chipid `msm8905`, HLOS `LF`) | — |
+| common | `MSM8905.LF.1.3.1-13132-STD.PROD-1.334210.2.345022.1` | common |
+| apps | `LF.BR.1.2.8.c2-14300-8x09.0-1.334210.1.345022.1` | apps (Android/KaiOS) |
+| modem | `MPSS.JO.3.0.c4-00114-8909_GEN_PACK-1.334210.4` | modem |
+| boot | `BOOT.BF.3.1.2.c2.2-00016-M8909AAAAANAZB-1` | sbl1 + firehose |
+| tz | `TZ.BF.4.0.9-00057-M8909AAAAANAZT-1` | TrustZone |
+| rpm | `RPM.BF.2.1.1.c5-00004-M8909AAAAANAZR-2` | RPM |
+| wcnss | `CNSS.PR.2.0.2.c3.1-00038-M8909BAAAANAZW-1` | Wi-Fi/BT |
+
+The `ANAZ*` tokens are the per-image hardware/anti-rollback identifiers. The
+bundle also ships the OEM tooling (`fatgen`, `fatadd`, `pil-splitter.py`,
+`ptool`, `checksparse`, `trace32`, `qpst`, `qxdm`), and the signing log exposes
+the OEM build workspace `/home/caerus/workspace/F300B/msm8905/…` **[VERIFIED]**.
+
+## 14. Boot-chain images
+
+Each stage is a standalone ELF32-ARM image. Both the **signed** and **unsigned**
+(`…/unsigned/…`) forms ship in the bundle **[VERIFIED]**:
+
+| Image | Signed size | Unsigned size | Signed − unsigned |
+| --- | --- | --- | --- |
+| `sbl1.mbn` | 254,780 | 250,684 | **4,096** (signature blob) |
+| `rpm.mbn` | 162,004 | 157,908 | **4,096** |
+| `tz.mbn` | 1,006,576 | 1,006,576 | **0 (identical file)** |
+
+- **SBL1** (`boot_images/build/ms/bin/8909/emmc/sbl1.mbn`): scanning, DDR
+  training (`DDRCS0.BIN`/`DDRCS1.BIN`, `sbl1_ddr_set_params`,
+  `sbl1_wait_for_ddr_training`), Sahara/EDL download (`boot_dload.c`,
+  `sbl1_sahara.c`, `"Sahara: Hello pkt sent"`), and **rollback protection**
+  (`boot_rollback_version.c`). **[VERIFIED]**
+- **Certificates**: SBL1 `SW_ID=0x0000000100000000`, `DEBUG=0x2`,
+  `OEM_ID=0x0139`; TZ `SW_ID=…0007`, `OEM_ID=0x0139`; RPM `SW_ID=…000A`,
+  `OEM_ID=0x0000`. Root CA string present in all: **“QPSA GENERAL TEST ROOT”**
+  (`O=QUALCOMM`, `OU=… General Use Test Key (for testing only)`, expires 2033).
+  **[VERIFIED]**
+- **Devcfg** (`devcfg_8909.mbn`): TZ device configuration (secure-IO / channel
+  policy), 37,020 B. **cmnlib** and **keymaster** ship as ARM *shared objects*
+  (TZ trustlets). **[VERIFIED]**
+- `tz.mbn` signed and unsigned are byte-identical, i.e. this bundle's `tz.mbn` is
+  **not** wrapped with a detached signature blob (unlike sbl1/rpm). **[VERIFIED]**
+
+## 15. Signing and intended fuse configuration (sectools)
+
+The bundle contains the whole Qualcomm **sectools** drop for 8909, including the
+QPSA key/cert material under
+`common/tools/sectools/resources/data_prov_assets/Signing/Local/`
+(≈950 `.key` + ≈950 `.cer` files: `qpsa_rootca*`, `qpsa_attestca*`, MRC and
+`qti_presigned_certs-*` variants). **[VERIFIED]**
+
+`SecImage_log.txt` shows the actual signing chain **[VERIFIED]**:
+
+```
+Using a predefined Root certificate and a predefined key
+  Key  : .../Signing/Local/OEM-KEYS/qpsa_rootca.key
+  Cert : .../Signing/Local/OEM-KEYS/qpsa_rootca.cer
+Using a predefined Attestation CA certificate and a predefined key
+  Key  : .../Signing/Local/OEM-KEYS/qpsa_attestca.key
+  Cert : .../Signing/Local/OEM-KEYS/qpsa_attestca.cer
+Size of signature   = 256   (RSA-2048)
+Size of one cert    = 2048
+Num of certs in cert chain = 3   (Number of root certs = 1)
+```
+
+Note: the `OEM-KEYS/` directory referenced by the log is **not present** in the
+bundle (only the QTI example certs are), so the exact OEM root certificate — and
+therefore the exact `PK_HASH` — cannot be recomputed from the bundle alone.
+**[VERIFIED: absent / UNKNOWN: value]**
+
+### Intended fuse plan — `config/8909/8909_fuseblower_USER.xml` **[VERIFIED]**
+
+```xml
+root_cert_file                 = .../OEM-KEYS/qpsa_rootca.cer
+SEC_BOOT1_PK_Hash_in_Fuse      = true      # Apps
+SEC_BOOT2_PK_Hash_in_Fuse      = true      # MBA
+SEC_BOOT3_PK_Hash_in_Fuse      = true      # MPSS
+SEC_BOOT{1,2,3}_rom_pk_hash_index = 0
+oem_hw_id                      = 0x0139
+oem_product_id                 = 0x0002
+apps_debug_disabled            = true
+watchdog_enable                = true
+mrc_cert_count                 = 0
+```
+
+The QTI/QTI-vs-OEM/USER templates differ in *how* the root is provided
+(predefined vs generated); the OEM root is a **QPSA general test key**, not a
+production Qualcomm key. `fuseblower_output/v1/sec.dat` and the shipped
+`resources/build/sec.dat` are both 428-byte **stubs** (`"default dat file"`),
+i.e. **no device-specific fuse file is shipped**. **[VERIFIED]**
+
+**Read together**, this means: the provisioned firmware is *test-key signed* and
+the recipe *intends* to blow the Apps/MBA/MPSS PK_HASH into fuse. Whether this
+specific handset actually has those fuses blown (and with which key) is a
+**per-unit** property that cannot be read from the bundle — it is exactly the
+device-side question in §12. **[INFERRED]**
+
+## 16. Flash procedure (PTool) — `rawprogram0.xml` / `patch0.xml`
+
+`common/build/` is a **PTool** flash package. `rawprogram0.xml` maps every
+partition to its image and LBA; the interesting entries beyond §5
+**[VERIFIED]**:
+
+| Partition | start_sector | Image | Notes |
+| --- | --- | --- | --- |
+| modem | 131072 | `NON-HLOS.bin` | |
+| sbl1(+bak) | 262144 | `sbl1.mbn` | |
+| aboot(+bak) | 264192 | `emmc_appsboot.mbn` | LK |
+| rpm/tz/devcfg | 268288… | `rpm.mbn`/`tz.mbn`/`devcfg.mbn` | |
+| fsg | 393280 | `fs_image.tar.gz.mbn.img` | |
+| sec | 396352 | `sec.dat` | 16 KiB |
+| boot | 396384 | `boot.img` | |
+| system | 461920 | `system.img` (sparse) | 1 GiB |
+| recovery | 5373952 | `recovery.img` | |
+| **devinfo** | 5439488 | *(empty)* | **never written** — unlock state preserved |
+| oem/config/keystore | 5505024… | *(empty)* | |
+| cmnlib/keymaster | 5767168… | `.mbn` | |
+| gpt | 0 / `NUM_DISK_SECTORS-33` | `gpt_main0.bin` / `gpt_backup0.bin` | |
+
+`patch0.xml` contains **only GPT header/CRC fix-ups** (LastUseableLBA, backup-GPT
+location, partition-array CRC, header CRC) — no writes to `devinfo`, `misc`, or
+any unlock/boot-state field. The `wipe_rawprogram_PHY*.xml` files only zero the
+MBR + primary/backup GPT. **[VERIFIED]**
+
+**Consequence:** the vendor's own flashing flow is a plain full-GPT reflash that
+deliberately leaves `devinfo` (and `persist`, `modemst1/2`) untouched — the
+standard package used to restore a unit to stock. **[VERIFIED]**
+
+## 17. Recovery image and the system image
+
+- **`recovery.img`** uses the **same kernel and the same appended DTB** as
+  `boot.img` (kernel 6,502,138 B; appended DTB 151,802 B; `vmlinux` hash
+  `fc3b5cfb…`). Only the ramdisk differs. **[VERIFIED]**
+  The recovery ramdisk is a stock **AOSP recovery** (not B2G): `init.rc` starts
+  `recovery`, `adbd --device_banner=recovery`, `healthd -r`; `/sbin` holds
+  `recovery`, `adbd`, `mkfs.f2fs`, `ubinfo`/`ubiupdatevol`; `verity_key` (524 B)
+  and `sepolicy` are present. Mounting via `import /init.recovery.${ro.hardware}.rc`.
+  **[VERIFIED]**
+- **`system.img`** is an **Android sparse image** (magic `0xED26FF3A`, v1.0,
+  block size 4096, 262,128 blocks → **1 GiB**, 2,027 chunks), matching the
+  `system` partition size and its `dm-verity` `verify` flag. **[VERIFIED]**
+- `ramdisk-recovery.img` (1,535,944 B) and `ramdisk.img` (1,013,382 B) are the
+  raw gzip ramdisks for the two boot images. **[VERIFIED]**
+
+## 18. Part II findings
+
+| # | Finding | Confidence |
+| --- | --- | --- |
+| 11 | Full Qualcomm LF release for `msm8905`; exact build IDs in §13 | High |
+| 12 | Every boot-chain stage shipped both signed and unsigned (sbl1/rpm +4096 B; tz identical) | High |
+| 13 | All stages signed with the **QPSA general test root** (`QCT Root CA`), not production | High |
+| 14 | sectools intends `PK_Hash_in_Fuse=true` for Apps/MBA/MPSS, `oem_hw_id=0x139`, `apps_debug_disabled=true` | High (plan) |
+| 15 | Device-specific fuse file / OEM-KEYS are **not** in the bundle → exact `PK_HASH` unknown | High |
+| 16 | Vendor flash flow = full GPT reflash; `patch0.xml` touches GPT only; `devinfo` left intact | High |
+| 17 | `recovery.img` = same kernel+DT, stock AOSP recovery ramdisk | High |
+| 18 | `system.img` = Android sparse, 1 GiB, dm-verity | High |
+
+## 19. Updated next steps
+
+Nothing here changes the single blocking question (§12): the **per-unit fuse
+state / PK_HASH / unlock-ability** must be read (read-only) from the device. The
+signing evidence now makes that question sharper and more decidable:
+
+- If the unit's `PK_HASH` equals the **QPSA test root** (or fuses are unblown),
+  the shipped test-signed boot chain is the *compliant* one and an unsigned
+  `boot.img` may still boot only via an unlocked/verified-boot-orange path.
+- If the unit is **production-fused**, none of this bundle's images (nor any
+  locally built unsigned image) will authenticate — the target changes.
+
+Both outcomes are decided by the read-only Sahara/`fastboot getvar` query; no
+write is required to answer it.
+
+No device was modified during this work; all original artifacts remain intact.
