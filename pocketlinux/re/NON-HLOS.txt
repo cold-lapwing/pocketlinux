@@ -1,0 +1,358 @@
+------------------- ----- ------------ ------------  ------------------------
+2011-07-05 17:30:16 D....                            image
+2021-05-10 12:30:24 ....A         4518        16384  image/secimage.txt
+2021-05-10 12:30:24 ....A          244        16384  image/cmnlib.b00
+2021-05-10 12:30:24 ....A         6632        16384  image/cmnlib.b01
+2021-05-10 12:30:24 ....A       182356       196608  image/cmnlib.b02
+2021-05-10 12:30:24 ....A          280        16384  image/cmnlib.b03
+2021-05-10 12:30:24 ....A          120        16384  image/cmnlib.b04
+2021-05-10 12:30:24 ....A         9599        16384  image/cmnlib.b05
+2021-05-10 12:30:24 ....A         6876        16384  image/cmnlib.mdt
+2021-05-10 12:30:24 ....A          308        16384  image/keymaste.b00
+2021-05-10 12:30:24 ....A         6696        16384  image/keymaste.b01
+2021-05-10 12:30:24 ....A       289800       294912  image/keymaste.b02
+2021-05-10 12:30:24 ....A          101        16384  image/keymaste.b03
+2021-05-10 12:30:24 ....A        31944        32768  image/keymaste.b04
+2021-05-10 12:30:24 ....A          448        16384  image/keymaste.b05
+2021-05-10 12:30:24 ....A          152        16384  image/keymaste.b06
+2021-05-10 12:30:24 ....A         9168        16384  image/keymaste.b07
+2021-05-10 12:30:24 ....A         7004        16384  image/keymaste.mdt
+2021-05-10 12:30:12 ....A          276        16384  image/mba.b00
+2021-05-10 12:30:12 ....A         6664        16384  image/mba.b01
+2021-05-10 12:30:12 ....A       175376       180224  image/mba.b02
+2021-05-10 12:30:12 ....A        10192        16384  image/mba.b03
+2021-05-10 12:30:12 ....A        35076        49152  image/mba.b04
+2021-05-10 12:30:12 ....A          896        16384  image/mba.b05
+2021-05-10 12:30:12 ....A            0            0  image/mba.b06
+2021-05-10 12:30:12 ....A         6940        16384  image/mba.mdt
+2021-05-10 12:30:24 ....A          884        16384  image/modem.b00
+2021-05-10 12:30:24 ....A         7272        16384  image/modem.b01
+2021-05-10 12:30:24 ....A            1        16384  image/modem.b02
+2021-05-10 12:30:24 ....A         5664        16384  image/modem.b03
+2021-05-10 12:30:16 ....A            0            0  image/modem.b04
+2021-05-10 12:30:24 ....A       180576       196608  image/modem.b05
+2021-05-10 12:30:24 ....A       272704       278528  image/modem.b06
+2021-05-10 12:30:24 ....A      2883584      2883584  image/modem.b07
+2021-05-10 12:30:24 ....A      3145728      3145728  image/modem.b08
+2021-05-10 12:30:24 ....A       211220       212992  image/modem.b09
+2021-05-10 12:30:24 ....A       587788       589824  image/modem.b10
+2021-05-10 12:30:24 ....A       925556       933888  image/modem.b11
+2021-05-10 12:30:24 ....A     15374128     15384576  image/modem.b12
+2021-05-10 12:30:24 ....A       438240       442368  image/modem.b13
+2021-05-10 12:30:24 ....A      5215647      5226496  image/modem.b14
+2021-05-10 12:30:24 ....A      1755492      1769472  image/modem.b15
+2021-05-10 12:30:24 ....A          120        16384  image/modem.b16
+2021-05-10 12:30:16 ....A            0            0  image/modem.b17
+2021-05-10 12:30:16 ....A            0            0  image/modem.b18
+2021-05-10 12:30:24 ....A        74432        81920  image/modem.b19
+2021-05-10 12:30:24 ....A       481948       491520  image/modem.b20
+2021-05-10 12:30:24 ....A      8159232      8159232  image/modem.b21
+2021-05-10 12:30:24 ....A        81920        81920  image/modem.b22
+2021-05-10 12:30:24 ....A      1310720      1310720  image/modem.b23
+2021-05-10 12:30:24 ....A       180556       196608  image/modem.b24
+2021-05-10 12:30:16 ....A            0            0  image/modem.b25
+2021-05-10 12:30:24 ....A         8156        16384  image/modem.mdt
+2021-05-10 12:30:24 ....A          468        16384  image/wcnss.b00
+2021-05-10 12:30:24 ....A         6856        16384  image/wcnss.b01
+2021-05-10 12:30:24 ....A        13196        16384  image/wcnss.b02
+2021-05-10 12:30:18 ....A            0            0  image/wcnss.b03
+2021-05-10 12:30:24 ....A        43008        49152  image/wcnss.b04
+2021-05-10 12:30:18 ....A            0            0  image/wcnss.b05
+2021-05-10 12:30:24 ....A      2741252      2752512  image/wcnss.b06
+2021-05-10 12:30:18 ....A            0            0  image/wcnss.b07
+2021-05-10 12:30:18 ....A            0            0  image/wcnss.b08
+2021-05-10 12:30:24 ....A        40540        49152  image/wcnss.b09
+2021-05-10 12:30:24 ....A           56        16384  image/wcnss.b10
+2021-05-10 12:30:24 ....A       573440       573440  image/wcnss.b11
+2021-05-10 12:30:24 ....A        59156        65536  image/wcnss.b12
+2021-05-10 12:30:24 ....A         7324        16384  image/wcnss.mdt
+2021-05-10 12:30:12 ....A       238464       245760  image/mba.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/apac
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/korea
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/latam
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/na
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/russia
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/common
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/mbn_ota
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/dcm
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/kddi
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/reliance
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/sbm
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/dcm/commerci
+2019-11-06 11:47:58 ....A        25620        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/dcm/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/kddi/commerci
+2019-11-06 11:47:58 ....A        30888        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/kddi/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/reliance/commerci
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/reliance/commerci/opnmkt
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/reliance/commerci/subsidiz
+2019-11-06 11:47:58 ....A        34584        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/reliance/commerci/mcfg_sw.mbn
+2021-03-25 17:35:04 ....A        33992        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/reliance/commerci/opnmkt/mcfg_sw.mbn
+2021-03-25 17:35:04 ....A        36400        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/reliance/commerci/subsidiz/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/sbm/commerci
+2019-11-06 11:47:58 ....A        22564        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/apac/sbm/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cu
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/commerci
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/commerci/nov_open
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/commerci/nov_subs
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/commerci/volte_op
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/commerci/volte_su
+2019-11-06 11:47:58 ....A        32928        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/commerci/nov_open/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        39212        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/commerci/nov_subs/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        32168        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/commerci/volte_op/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        38692        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/commerci/volte_su/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab/conf_vol
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab/eps_only
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab/loctech_
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab/nsiot_vo
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab/tgl_comb
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab/w_irat_c
+2019-11-06 11:47:58 ....A        27700        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab/conf_vol/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        26340        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab/eps_only/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        36568        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab/loctech_/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        36564        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab/loctech_/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        36564        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab/loctech_/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        27488        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab/nsiot_vo/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        26424        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab/tgl_comb/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        26160        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cmcc/lab/w_irat_c/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/commerci
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/lab
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/commerci/openmkt
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/commerci/subsidiz
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/commerci/volte_op
+2019-11-06 11:47:58 ....A        34512        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/commerci/openmkt/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        38148        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/commerci/subsidiz/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        51892        65536  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/commerci/volte_op/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/lab/cta
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/lab/conf_vol
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/lab/test
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/lab/test_eps
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/lab/test_no_
+2019-11-06 11:47:58 ....A        34344        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/lab/cta/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        31060        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/lab/conf_vol/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        36972        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/lab/test/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        28720        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/lab/test_eps/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        28536        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/ct/lab/test_no_/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cu/commerci
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cu/lab
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cu/commerci/openmkt
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cu/commerci/subsidiz
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cu/commerci/volte_op
+2019-11-06 11:47:58 ....A        16708        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cu/commerci/openmkt/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        17424        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cu/commerci/subsidiz/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        31692        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cu/commerci/volte_op/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cu/lab/test
+2019-11-06 11:47:58 ....A        12776        16384  image/modem_pr/mcfg/configs/mcfg_sw/generic/china/cu/lab/test/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/dt
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/ee
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/h3g
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/orange
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/sfr
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/swisscom
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/tim
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/telefoni
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/dt/non_volt
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/dt/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/dt/vowifi
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/dt/non_volt/commerci
+2019-11-06 11:47:58 ....A        15596        16384  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/dt/non_volt/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/dt/volte/czech
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/dt/volte/commerci
+2019-11-06 11:47:58 ....A        32564        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/dt/volte/czech/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        31316        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/dt/volte/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/dt/vowifi/pl
+2019-11-06 11:47:58 ....A        33292        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/dt/vowifi/pl/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/ee/commerci
+2019-11-06 11:47:58 ....A        32552        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/ee/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/h3g/commerci
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/h3g/commerci/italy
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/h3g/commerci/se
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/h3g/commerci/uk
+2019-11-06 11:47:58 ....A        11932        16384  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/h3g/commerci/italy/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        33608        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/h3g/commerci/se/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        28060        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/h3g/commerci/uk/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/orange/commerci
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/orange/commerci/france
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/orange/commerci/group_no
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/orange/commerci/romania
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/orange/commerci/spain
+2019-11-06 11:47:58 ....A        33776        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/orange/commerci/france/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        29408        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/orange/commerci/group_no/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        31808        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/orange/commerci/romania/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        32596        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/orange/commerci/spain/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/sfr/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/sfr/volte/fra
+2019-11-06 11:47:58 ....A        26976        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/sfr/volte/fra/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/swisscom/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/swisscom/volte/ch
+2019-11-06 11:47:58 ....A        32448        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/swisscom/volte/ch/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/tim/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/tim/volte/italy
+2019-11-06 11:47:58 ....A        23004        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/tim/volte/italy/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/telefoni/commerci
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/telefoni/non_volt
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/telefoni/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/telefoni/commerci/de
+2019-11-06 11:47:58 ....A        30952        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/telefoni/commerci/de/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/telefoni/non_volt/spain
+2019-11-06 11:47:58 ....A        11132        16384  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/telefoni/non_volt/spain/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/telefoni/volte/uk
+2019-11-06 11:47:58 ....A        31144        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/telefoni/volte/uk/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/non_volt
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/non_volt/gen
+2019-11-06 11:47:58 ....A        17116        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/non_volt/gen/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/cz
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/germany
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/italy
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/netherla
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/portugal
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/safrica
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/spain
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/turkey
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/uk
+2019-11-06 11:47:58 ....A        30796        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/cz/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        31944        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/germany/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        26156        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/italy/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        27692        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/netherla/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        25944        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/portugal/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        32644        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/safrica/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        26036        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/spain/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        29492        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/turkey/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        30928        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/eu/vodafone/volte/uk/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/kt
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/lgu
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/skt
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/tta
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/kt/commerci
+2019-11-06 11:47:58 ....A        21240        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/kt/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/lgu/commerci
+2019-11-06 11:47:58 ....A        20204        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/lgu/commerci/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        20272        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/lgu/commerci/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        22636        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/lgu/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/skt/commerci
+2019-11-06 11:47:58 ....A        19528        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/skt/commerci/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        19532        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/skt/commerci/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        21300        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/skt/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/tta/commerci
+2019-11-06 11:47:58 ....A        20716        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/korea/tta/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/latam/amx
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/latam/brazil
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/latam/telefoni
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/latam/amx/non_volt
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/latam/amx/volte
+2019-11-06 11:47:58 ....A        10944        16384  image/modem_pr/mcfg/configs/mcfg_sw/generic/latam/amx/non_volt/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        30676        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/latam/amx/volte/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/latam/brazil/commerci
+2019-11-06 11:47:58 ....A         9260        16384  image/modem_pr/mcfg/configs/mcfg_sw/generic/latam/brazil/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/latam/telefoni/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/latam/telefoni/volte/peru
+2019-11-06 11:47:58 ....A        25224        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/latam/telefoni/volte/peru/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/na/att
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/na/sprint
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/na/tmo
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/na/verizon
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/na/att/non_volt
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/na/att/volte
+2019-11-06 11:47:58 ....A        18548        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/na/att/non_volt/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        36536        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/na/att/volte/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/na/sprint/commerci
+2019-11-06 11:47:58 ....A        41008        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/na/sprint/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/na/tmo/commerci
+2019-11-06 11:47:58 ....A        37248        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/na/tmo/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/na/verizon/1xsrlte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/na/verizon/cdmaless
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/na/verizon/hvolte
+2019-11-06 11:47:58 ....A        51756        65536  image/modem_pr/mcfg/configs/mcfg_sw/generic/na/verizon/1xsrlte/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        47172        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/na/verizon/cdmaless/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        53076        65536  image/modem_pr/mcfg/configs/mcfg_sw/generic/na/verizon/hvolte/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/russia/beeline
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/russia/megafon
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/russia/beeline/gen_3gpp
+2019-11-06 11:47:58 ....A        27012        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/russia/beeline/gen_3gpp/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/russia/megafon/volte
+2019-11-06 11:47:58 ....A        27284        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/russia/megafon/volte/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/3hk
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/ais
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/dtac
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/hkt
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/m1
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/p1
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/singtel
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/smartone
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/smartfre
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/starhub
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/trumove
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/ytl
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/3hk/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/3hk/volte/hk
+2019-11-06 11:47:58 ....A        31440        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/3hk/volte/hk/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/ais/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/ais/volte/thailand
+2019-11-06 11:47:58 ....A        31280        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/ais/volte/thailand/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/dtac/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/dtac/volte/thailand
+2019-11-06 11:47:58 ....A        31980        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/dtac/volte/thailand/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/hkt/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/hkt/volte/hk
+2019-11-06 11:47:58 ....A        26244        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/hkt/volte/hk/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/m1/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/m1/volte/singapor
+2019-11-06 11:47:58 ....A        26160        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/m1/volte/singapor/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/p1/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/p1/volte/malaysia
+2019-11-06 11:47:58 ....A        26280        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/p1/volte/malaysia/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/singtel/commerci
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/singtel/commerci/sg
+2019-11-06 11:47:58 ....A        32336        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/singtel/commerci/sg/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/smartone/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/smartone/volte/hk
+2019-11-06 11:47:58 ....A        30856        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/smartone/volte/hk/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/smartfre/commerci
+2019-11-06 11:47:58 ....A        30248        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/smartfre/commerci/mcfg_sw.mbn
+2019-11-06 11:47:58 ....A        30528        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/smartfre/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/starhub/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/starhub/volte/singapor
+2019-11-06 11:47:58 ....A        26312        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/starhub/volte/singapor/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/trumove/volte
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/trumove/volte/thailand
+2019-11-06 11:48:00 ....A        31200        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/trumove/volte/thailand/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/ytl/gen_3gpp
+2019-11-06 11:48:00 ....A        23780        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/sea/ytl/gen_3gpp/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/common/default
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/common/mtn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/common/multimbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/common/row
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/common/us_cellu
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/common/w_one
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/common/default/default
+2019-11-06 11:48:00 ....A        10512        16384  image/modem_pr/mcfg/configs/mcfg_sw/generic/common/default/default/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/common/mtn/gen_3gpp
+2019-11-06 11:48:00 ....A        22776        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/common/mtn/gen_3gpp/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/common/multimbn/multi_mb
+2019-11-06 11:48:00 ....A        11796        16384  image/modem_pr/mcfg/configs/mcfg_sw/generic/common/multimbn/multi_mb/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/common/row/commerci
+2019-11-06 11:48:00 ....A        31596        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/common/row/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/common/us_cellu/commerci
+2019-11-06 11:48:00 ....A        14684        16384  image/modem_pr/mcfg/configs/mcfg_sw/generic/common/us_cellu/commerci/mcfg_sw.mbn
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/common/w_one/commerci
+2011-07-05 17:30:16 D....                            image/modem_pr/mcfg/configs/mcfg_sw/generic/common/w_one/th_bring
+2019-11-06 11:48:00 ....A        21476        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/common/w_one/commerci/mcfg_sw.mbn
+2019-11-06 11:48:00 ....A        21428        32768  image/modem_pr/mcfg/configs/mcfg_sw/generic/common/w_one/th_bring/mcfg_sw.mbn
+2021-05-10 12:30:22 ....A        36464        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/mbn_ota/reliance.mbn
+2021-05-10 12:30:24 ....A        35692        49152  image/modem_pr/mcfg/configs/mcfg_sw/generic/mbn_ota/row.mbn
+------------------- ----- ------------ ------------  ------------------------
+2021-05-10 12:30:24           48697786     49987584  168 files, 185 folders
+
+Errors: 1

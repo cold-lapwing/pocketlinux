@@ -1,0 +1,5 @@
+=== unlocked-skip-verify (0x8f65010c) ===
+=== oem-unlock-not-allowed (0x8f650998) ===
+=== get_unlock_ability (0x8f651231) ===
+=== sig-check-failed (0x8f64ea88) ===
+=== secure_boot_true (0x8f64fe1c) ===
