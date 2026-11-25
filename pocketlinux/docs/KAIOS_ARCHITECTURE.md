@@ -208,16 +208,52 @@ A true terminal app is plausible: a **certified** Gaia app holding
 have Gecko fork/exec a real ELF binary on the Linux kernel, then read its output
 back through `fileReadLE()` — no JS command emulation involved.
 
-**[UNKNOWN]** and must be settled on hardware or by deeper disassembly:
+**Resolved statically — the `libxul.so` disassembly turned out to be
+unnecessary.** The entire WebAPI is implemented in JavaScript inside
+`/b2g/omni.ja`, not in C++:
 
-1. Whether `argv[0]` may be an arbitrary path (e.g. `sh`) or is restricted to
-   `/system/bin/<name>`; the most promising probe is
-   `execCmdLE(['sh', '-c', '<cmd>'], 3)`.
-2. Whether Gecko's content-process sandbox blocks the exec even though the
-   chrome `b2g` service starts as root.
-3. How to install a `certified` app in practice (community jailbreak via
-   OmniSD/WebIDE + `webapps-manage`), which is a separate prerequisite.
-4. Whether `startUniversalCommand` offers a less restricted command channel.
+- `omni.ja!components/engmodeExtension.js` — the content-side WebAPI. Copied to
+  `re/kaios/engmodeExtension.js`.
+- `omni.ja!modules/engmodeEx_service.jsm` — the parent-side service. Copied to
+  `re/kaios/engmodeEx_service.jsm`. It is imported by the system app's
+  `shell.js`/`settings.js` and registers listeners on
+  `@mozilla.org/parentprocessmessagemanager;1` — i.e. it runs in the **root**
+  b2g parent process **[VERIFIED]**.
+
+ definitive findings **[VERIFIED]**:
+
+1. `execCmdLE(cmd, args, logfile)` is **whitelisted**: `commandspecifyList`
+   maps ~25 names (`wifitest`, `btTx_start`, `kaiosreboot`, `gps_test`,
+   `screencap_p`, ...) to fixed command strings. `argv[0]` cannot be arbitrary;
+   the log path is also restricted to `/data/testbox_log`, `/data/kaioslog`,
+   `/sdcard`, etc. So `execCmdLE(['sh','-c',...],3)` would **fail**.
+2. **`startUniversalCommand(command, isUseShell)` has NO whitelist at all.** It
+   sends `EngmodeSrv:UniversalCommand` with `param: command` and `useShell`.
+3. The parent handler is unambiguous:
+
+   ```js
+   if (msg.useShell) {
+     file.initWithPath('/system/bin/sh');
+     args[0] = '-c';
+     args[1] = msg.param;
+   } else {
+     // split msg.param into program + argv, exec directly
+   }
+   let process = Components.classes['@mozilla.org/process/util;1']
+                           .createInstance(Components.interfaces.nsIProcess);
+   process.init(file);
+   process.runAsync(args, args.length, observer);
+   ```
+
+   Therefore `navigator.engmodeExtension.startUniversalCommand('<any shell
+   command>', true)` executes `/system/bin/sh -c <command>` **as root**, via
+   `nsIProcess`, from the main Gecko process. This is the true native-execution
+   primitive — arbitrary commands, no emulation **[VERIFIED]**.
+
+Still **[UNKNOWN]**: whether a `certified` app can be installed on a given unit
+(community jailbreak via OmniSD/WebIDE + `webapps-manage`), and whether the
+content-process IPC boundary imposes further restrictions. The command itself
+is unrestricted.
 
 ### 3.4 Why the api-daemon is not the answer (on this build) — **[VERIFIED]**
 
@@ -271,8 +307,8 @@ remains an open item.
 - **[VERIFIED]** A privileged WebAPI `navigator.engmodeExtension.execCmdLE()`
   exists and is used by stock certified apps to invoke native hardware-test
   commands.
-- **[INFERRED]** That is the correct native execution primitive for a real
-  terminal app, and it likely runs as root.
-- **[UNKNOWN]** The exact exec semantics and whether arbitrary commands such
-  as `sh -c` are accepted — the decisive open question, resolvable by a
-  controlled device test or by completing the `libxul.so` disassembly.
+- **[VERIFIED]** `startUniversalCommand(cmd, true)` runs
+  `/system/bin/sh -c cmd` via `nsIProcess` in the root parent process, with no
+  whitelist. `execCmdLE` is only a restricted convenience wrapper. This fully
+  settles the arbitrary-exec question; further ARM disassembly is unnecessary.
+- **[UNKNOWN]** whether certified-app installation is available on a given unit.
