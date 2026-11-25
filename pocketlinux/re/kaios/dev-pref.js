@@ -1,0 +1,14 @@
+pref("device.capability.vilte", false); 
+pref("device.capability.vowifi", false); 
+pref('dom.fmradio.antenna.internal', true);
+pref("dom.push.serverURL", "wss://push.kai.jiophone.net:443/");
+pref("device.capability.qwerty", true); 
+pref("device.capability.endcall-key", true);
+pref("qualcomm.location.gtp.optin", true);
+//pref("device.storage.size", 4096);
+pref("app.kaiapi.version", "2.0");
+pref("apps.disable_boot_verify", false);
+pref("device.storage.size", 4096);
+pref("general.useragent.use_device", true);
+pref("general.useragent.device_string", "LYF/F300B/LYF-F300B-001-01-54-100521;Android");
+pref("device.storage.size", 4096);
