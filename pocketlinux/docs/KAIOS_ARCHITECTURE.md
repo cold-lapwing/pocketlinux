@@ -312,3 +312,13 @@ remains an open item.
   whitelist. `execCmdLE` is only a restricted convenience wrapper. This fully
   settles the arbitrary-exec question; further ARM disassembly is unnecessary.
 - **[UNKNOWN]** whether certified-app installation is available on a given unit.
+
+---
+
+## 7. Related device-side notes
+
+- `ADB_AUTHORIZATION.md` — why `adb` stays `unauthorized` on KaiOS even with the
+  Developer menu and USB debugging enabled (no framework layer to show the
+  consent dialog), and the userdata-key fix.
+- `REVERSE_ENGINEERING.md` — static boot-chain, DT, partition and signing work.
+
