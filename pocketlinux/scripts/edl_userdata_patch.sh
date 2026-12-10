@@ -52,9 +52,16 @@ wait_edl() {
       echo "$(date +%H:%M:%S) saw $pid"
     fi
     case "$pid" in
-      05c6:9008|05c6:900e|05c6:901d)   # Sahara / Firehose EDL
+      05c6:9008)
         echo "EDL device present ($pid)."
+        EDL_PID="$pid"
         return 0 ;;
+      05c6:900e|05c6:901d)
+        echo "$(date +%H:%M:%S) $pid looks like Qualcomm diag, not EDL - keep holding the key" ;;
+      05c6:f000)
+        echo "$(date +%H:%M:%S) $pid is the pre-boot composite, key was not held" ;;
+      05c6:9091|05c6:9039|05c6:f003)
+        echo "$(date +%H:%M:%S) $pid is the phone running normally" ;;
     esac
     sleep 1
   done
@@ -81,7 +88,7 @@ edl() { "$PY" "$EDLDIR/edl.py" -loader "$LOADER" "$@"; }
 
 cmd_probe() {
   mkdir -p "$WORK"
-  wait_edl 900
+  wait_edl 3600
   LOADER="$(find_loader)" || die "no candidate loader was accepted (device is probably fused to a different PK_HASH)"
   echo "Accepted loader: $LOADER"
   edl -printgpt | tee "$WORK/gpt.txt"
