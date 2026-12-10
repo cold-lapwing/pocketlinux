@@ -1,0 +1,12 @@
+# Firmware and extracted binaries are never committed: this repository holds
+# only text analysis and host-side tooling. Provenance and hashes for the
+# original images are recorded in docs/ARTIFACTS.md.
+*.img
+*.bin
+*.mbn
+*.rar
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
