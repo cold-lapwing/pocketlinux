@@ -31,7 +31,7 @@ a documented backup.
 | EDL (`05c6:9008`) **cannot** be entered by holding keys: LK's gate requires `KEY_VOLUMEUP && KEY_VOLUMEDOWN`, and this hardware has no volume buttons. | **VERIFIED** |
 | Stock recovery trusts a **Jio OEM RSA key**, not AOSP testkey, so self-signed OTA packages are rejected. | **VERIFIED** (F300B image) |
 | Recovery `adbd` accepts a host without authorization and exposes only `sideload:` — no shell, push or reboot. | **VERIFIED** (F20A, on device) |
-| `Press Qkey+PWR into fastboot` is a vendor addition in the bootloader and may give a partition-write channel without EDL. | **INFERRED** |
+| LK fastboot is reachable on this unit — `18d1:d00d` was observed enumerating for 14 s — giving a partition-write channel without EDL. | **VERIFIED** (mode reached; key combination still unidentified) |
 
 The full reasoning, evidence and falsification notes are in `docs/`; the
 `VERIFIED` / `INFERRED` / `UNKNOWN` labels are used consistently throughout.

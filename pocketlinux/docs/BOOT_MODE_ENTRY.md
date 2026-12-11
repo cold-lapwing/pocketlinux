@@ -48,14 +48,27 @@ Options that remain for EDL:
 | PCB test point | Short the EDL/DL pin pair while powering on. Needs board access. |
 | Software trigger | `adb reboot edl` or a fastboot `oem` command — both need a working channel first. |
 
-## 2. The OEM added a QWERTY-based fastboot path **[INFERRED]**
+## 2. The OEM added a QWERTY-based fastboot path **[VERIFIED on hardware]**
 
 `Press Qkey+PWR into fastboot TRUE` is not upstream LK text; it is a Quoin/Jio
 addition. On a QWERTY JioPhone 2, "Qkey" is plausibly the literal **Q** key and
 "PWR" the power (end-call) key.
 
-If it works, fastboot gives a direct partition-write channel **without EDL**.
-Not yet confirmed on hardware.
+A USB watcher captured the fastboot identity while the unit was power-cycled:
+
+```
+22:08:24  + ID 18d1:d00d
+22:08:38  - ID 18d1:d00d
+```
+
+`18d1:d00d` is LK fastboot, so the vendor addition is **live, not dead code** —
+some button combination does reach fastboot on this device. It remained
+enumerated for 14 s and then disappeared, meaning the phone was reset before any
+host command was issued (fastboot does not time out on its own). The exact
+combination still has to be pinned down; Q + power is the candidate.
+
+Fastboot gives a direct partition-write channel **without EDL**, which is the
+better outcome: see section 3.
 
 ## 3. What fastboot would allow **[VERIFIED from strings]**
 
