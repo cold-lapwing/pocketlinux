@@ -19,7 +19,9 @@ SH=/system/bin/sh
 HEX=$(printf '%04X' "$PORT")
 
 exists() {
-  adb shell "cat /proc/net/tcp 2>/dev/null | grep -i ':$HEX' | grep -q ' 0A '" >/dev/null 2>&1
+  # adbd on this build does not propagate the remote exit status (adb shell
+  # 'exit 7' returns 0 on the host), so the check has to happen host-side.
+  adb shell 'cat /proc/net/tcp' 2>/dev/null | grep -qi ":$HEX 00000000:0000 0A"
 }
 
 case "${1:-start}" in
