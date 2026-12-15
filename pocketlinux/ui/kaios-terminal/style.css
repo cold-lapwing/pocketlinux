@@ -1,0 +1,203 @@
+/* Layout facts taken from the stock Gaia CSS shipped on this device
+   (settings.gaiamobile.org/style/app.css, music.gaiamobile.org/style/main.css):
+   the app window is full-screen, the system status bar overlays the top
+   --statusbar-height, and the app draws its own softkey bar in the bottom
+   --softkeybar-height. On the F20A both shrink in landscape. */
+
+:root {
+  --statusbar-height: 2.6rem;
+  --softkeybar-height: 2.4rem;
+  /* terminal text size; changed at runtime by ctrl-up / ctrl-down */
+  --term-font: 1.05rem;
+  --bg: #0b0f0b;
+  --bg-bar: #14240f;
+  --border: #23421f;
+  --fg: #b9f5bd;
+  --fg-dim: #6f9c73;
+  --fg-bright: #eafbe9;
+  --ok: #8bec8b;
+  --warn: #e8c46a;
+  --bad: #e06c6c;
+}
+
+html {
+  font-size: 10px;
+  height: 100%;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "DejaVu Sans Mono", monospace;
+  -moz-user-select: none;
+}
+
+* { outline: none; }
+
+#root {
+  position: absolute;
+  top: var(--statusbar-height);
+  bottom: var(--softkeybar-height);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- output ---------------------------------------------------------- */
+
+#out {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.2rem 0.5rem;
+  font-size: var(--term-font);
+  line-height: 1.28;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+#out .line {
+  min-height: 1.28em;
+}
+
+#out .line.cmd {
+  color: var(--fg-bright);
+}
+
+#out .line.sys {
+  color: var(--fg-dim);
+}
+
+/* ---- command line ---------------------------------------------------- */
+
+#cmdline {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: 2.1rem;
+  padding: 0 0.5rem;
+  background: #050805;
+  border-top: 1px solid var(--border);
+  font-size: calc(var(--term-font) * 1.1);
+  white-space: pre;
+  overflow: hidden;
+}
+
+#prompt {
+  color: var(--ok);
+  margin-right: 0.3rem;
+}
+
+#buf {
+  color: var(--fg-bright);
+}
+
+#caret {
+  color: var(--ok);
+  animation: blink 1.1s step-end infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* The real input exists only so the hardware keyboard has a focus target.
+   Printable keys are handled in keydown; if a build reports them as
+   "Unidentified" (keyCode 229) the input event catches them instead. Either
+   way the field is cleared, so nothing accumulates and the IME stays away. */
+#cmd {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  background: transparent;
+  color: transparent;
+}
+
+/* ---- softkey bar ----------------------------------------------------- */
+
+#skbar {  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--softkeybar-height);
+  display: flex;
+  align-items: center;
+  background: var(--bg-bar);
+  border-top: 1px solid var(--border);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--fg-dim);
+  z-index: 10;
+}
+
+#skbar .sk {
+  flex: 1 1 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0 0.5rem;
+}
+
+#sk-left  { text-align: left; }
+#sk-right { text-align: right; }
+#sk-status { text-align: center; text-transform: lowercase; letter-spacing: 0; }
+
+#sk-status.ok   { color: var(--ok); }
+#sk-status.warn { color: var(--warn); }
+#sk-status.bad  { color: var(--bad); }
+
+/* ---- menu ------------------------------------------------------------ */
+
+#menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.1rem;          /* sits on top of the command line */
+  background: rgba(4, 8, 4, 0.97);
+  border-top: 1px solid var(--border);
+  z-index: 5;
+}
+
+#menu.hidden { display: none; }
+
+#menu-title {
+  padding: 0 0.5rem;
+  height: 1.7rem;
+  line-height: 1.7rem;
+  background: var(--bg-bar);
+  border-bottom: 1px solid var(--border);
+  color: var(--fg-dim);
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+#menu-items .item {
+  padding: 0 0.5rem;
+  height: 2.2rem;
+  line-height: 2.2rem;
+  font-size: 1.25rem;
+  color: var(--fg);
+}
+
+#menu-items .item.sel {
+  background: var(--ok);
+  color: #04140a;
+}

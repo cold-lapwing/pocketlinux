@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Terminal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="root">
+    <div id="out"></div>
+
+    <div id="cmdline">
+      <span id="prompt">$</span><span id="buf"></span><span id="caret">&#9608;</span>
+      <input id="cmd" type="text" x-inputmode="verbatim" autocomplete="off"
+             autocorrect="off" spellcheck="false" value="">
+    </div>
+
+    <div id="menu" class="hidden">
+      <div id="menu-title">menu</div>
+      <div id="menu-items"></div>
+    </div>
+  </div>
+
+  <div id="skbar">
+    <div class="sk" id="sk-left">run</div>
+    <div class="sk" id="sk-status">offline</div>
+    <div class="sk" id="sk-right">menu</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
