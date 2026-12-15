@@ -30,15 +30,22 @@ PY="${PY:-/tmp/opencode/edl-venv/bin/python}"
 WORK="${WORK:-/tmp/opencode/f20a}"
 KEY="${KEY:-$HOME/.android/adbkey.pub}"
 
-# Candidate firehose programmers, tried in order. MSM8905/MSM8909 family.
-LOADERS=(
-  "/tmp/opencode/loaders/uhwid_jio2.mbn"
-  "/tmp/opencode/loaders/0x000940e100000000.mbn"
-  "/tmp/opencode/loaders/0x009600e100420024.mbn"
-  "$HOME/projects/cyber_deck/LYF-F300B-001-01-54-100521_RepairMyMobile/boot_images/build/ms/bin/8909/emmc/prog_emmc_firehose_8909_ddr.mbn"
-)
+# EDL IS CLOSED for this project. No firehose programmer may be used here:
+# the publicly available Jio loaders belong to the F300B family, not this F20A
+# unit, and feeding a wrong programmer is how a phone gets bricked. If a loader
+# is ever needed, the operator must name that one file explicitly:
+#   LOADER=/path/to/loader ./$(basename "$0") ...
+LOADERS=()
+[ -n "${LOADER:-}" ] && LOADERS=("$LOADER")
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PREFLIGHT="$HERE/preflight.sh"
 
 die() { echo "error: $*" >&2; exit 1; }
+
+# Artifact + target gate. Refuses F300B paths, and with "--device" refuses a
+# unit whose Sahara MSM_ID/PK_HASH is not the allowlisted F20A.
+preflight() { "$PREFLIGHT" "$@" || die "preflight refused the operation"; }
 
 wait_edl() {
   local secs="${1:-900}" pid seen=""
@@ -69,34 +76,42 @@ wait_edl() {
 }
 
 # Returns the first loader accepted by the device, echoing its path.
+# Every candidate passes the artifact gate first, so the F300B package can never
+# be reached even if someone re-adds it to LOADERS.
 find_loader() {
-  local l out
+  local l
+  mkdir -p "$WORK"
   for l in "${LOADERS[@]}"; do
     [ -f "$l" ] || continue
+    preflight "$l"
     echo "Trying loader $(basename "$l") ..." >&2
-    out="$("$PY" "$EDLDIR/edl.py" -loader "$l" 2>&1)"
-    if printf '%s' "$out" | grep -q 'Successfully uploaded programmer'; then
-      printf '%s\n' "$out" | grep -E 'HWID|PK_HASH|Serial|TargetName|MemoryName' >&2
+    "$PY" "$EDLDIR/edl.py" nop --loader="$l" > "$WORK/nop.log" 2>&1
+    if grep -qiE 'firehose|Successfully uploaded programmer' "$WORK/nop.log"; then
+      grep -E 'HWID|PK_HASH|Serial|TargetName|MemoryName' "$WORK/nop.log" >&2
+      # Gate on the identity this session actually reported, before any write.
+      preflight --identity-from "$WORK/nop.log" || return 1
       printf '%s\n' "$l"
       return 0
     fi
+    tail -3 "$WORK/nop.log" >&2
   done
   return 1
 }
 
-edl() { "$PY" "$EDLDIR/edl.py" -loader "$LOADER" "$@"; }
+# edl.py <command> [args] --loader=<file>  (docopt CLI used by edl >= 3.3x)
+edl() { local c="$1"; shift; "$PY" "$EDLDIR/edl.py" "$c" "$@" --loader="$LOADER"; }
 
 cmd_probe() {
   mkdir -p "$WORK"
   wait_edl 3600
   LOADER="$(find_loader)" || die "no candidate loader was accepted (device is probably fused to a different PK_HASH)"
   echo "Accepted loader: $LOADER"
-  edl -printgpt | tee "$WORK/gpt.txt"
-  edl -qfp "$WORK/qfprom.img" 2>&1 | tail -5
+  edl printgpt | tee "$WORK/gpt.txt"
+  edl qfp "$WORK/qfprom.img" 2>&1 | tail -5
   command -v strings >/dev/null && strings "$WORK/qfprom.img" 2>/dev/null | head -20
   echo "--- dumping partitions (read-only) ---"
-  edl -r boot "$WORK/boot.img"
-  edl -r userdata "$WORK/userdata.img"
+  edl r boot "$WORK/boot.img"
+  edl r userdata "$WORK/userdata.img"
   ls -la "$WORK"
   echo "Probe complete. Nothing was written to the device."
 }
@@ -105,6 +120,7 @@ cmd_patch() {
   local img="${1:-}" tmp
   [ -f "$img" ] || die "usage: $0 patch <userdata.img>"
   [ -f "$KEY" ] || die "missing host public key: $KEY"
+  preflight "$img" "$KEY"
 
   # Refuse to patch something that is not an ext4 filesystem.
   file "$img" | grep -q 'ext[234] filesystem' || die "$img is not an ext4 image"
@@ -147,10 +163,11 @@ Type exactly WRITE-USERDATA to continue:
 EOF
   read -r answer
   [ "$answer" = "WRITE-USERDATA" ] || die "aborted by operator"
+  preflight "$img"
   wait_edl 300
-  LOADER="$(find_loader)" || die "loader rejected"
-  edl -w userdata "$img"
-  edl -reset
+  LOADER="$(find_loader)" || die "loader rejected or identity mismatch"
+  edl w userdata "$img"
+  edl reset
   echo "Done. Verify with: adb devices -l"
 }
 
@@ -160,9 +177,10 @@ cmd_restore() {
   echo "Restoring stock userdata. Type exactly RESTORE-USERDATA to continue:"
   read -r answer
   [ "$answer" = "RESTORE-USERDATA" ] || die "aborted by operator"
+  preflight "$img"
   wait_edl 300
-  LOADER="$(find_loader)" || die "loader rejected"
-  edl -w userdata "$img"
+  LOADER="$(find_loader)" || die "loader rejected or identity mismatch"
+  edl w userdata "$img"
   edl -reset
 }
 
