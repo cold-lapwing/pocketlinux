@@ -23,7 +23,7 @@
     'start it as root:  sh /system/etc/termd.sh &',
     'enter or soft-left runs the line, up/down walks history,',
     'shift-up / shift-down resizes the text, ctrl-l clears,',
-    'soft-right opens the menu (text size, clear, reconnect).'
+    'soft-right opens the menu (text size, clear, reconnect, exit).'
   ];
 
   var RETRY_MS = 4000;
@@ -117,7 +117,8 @@
     { label: 'text smaller', keep: true, run: function () { stepSize(-1); } },
     { label: 'clear screen', run: function () { clearScreen(); } },
     { label: 'reconnect bridge', run: function () { reconnect(); } },
-    { label: 'help', run: function () { clearScreen(); showHelp(); } }
+    { label: 'help', run: function () { clearScreen(); showHelp(); } },
+    { label: 'exit', run: function () { closeApp(); } }
   ];
   var menuOpen = false;
   var menuIdx = 0;
@@ -480,6 +481,15 @@
 
   function focusCmd() {
     try { cmdEl.focus(); } catch (e) { /* ignore */ }
+  }
+
+  /* Closing a KaiOS app window: window.close() is the documented way and works
+     for app frames. If a build ignores it the app simply stays open, which is
+     harmless. */
+  function closeApp() {
+    closeMenu();
+    try { window.close(); } catch (e) { /* ignore */ }
+    try { parent.close(); } catch (e) { /* ignore */ }
   }
 
   /* ---- start ------------------------------------------------------------ */

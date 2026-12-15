@@ -66,12 +66,16 @@ To keep it across boots, append to `/system/etc/init.qcom.post_boot.sh`:
 | Up / Down | command history |
 | Left / Right | scroll output |
 | Shift-Up / Shift-Down | grow / shrink the text size (persisted) |
-| soft-right | menu: text size, clear screen, reconnect, help |
+| soft-right | menu: text size, clear screen, reconnect, help, exit |
 | Ctrl-L | clear screen (if the keyboard has Ctrl) |
 | Ctrl-C | discard the current line (if the keyboard has Ctrl) |
 
 The F20A has no Ctrl key, so nothing depends on one - the menu is the reliable
 path and `Shift+Up` / `Shift+Down` the shortcut.
+
+The theme is monochrome: black background, white text, grey for hints. State is
+carried by the words in the middle softkey slot (`offline`, `connecting`,
+`shell uid=2000`, `root shell`), not by colour.
 
 ## Limits
 
@@ -83,3 +87,35 @@ path and `Shift+Up` / `Shift+Down` the shortcut.
 * Anything typed is executed with the bridge's privileges. Treat the bridge as a
   root shell exposed to every app on the phone: start it only while needed, or
   keep it loopback-bound and accept that any app with `tcp-socket` can use it.
+
+## Troubleshooting
+
+**The app says `no bridge on 127.0.0.1:7654`.** The app is fine; nothing is
+listening. It retries every 4 seconds, so start the bridge and it connects by
+itself:
+
+```sh
+pocketlinux/scripts/kaios_termd_start.sh --status
+pocketlinux/scripts/kaios_termd_start.sh
+```
+
+The bridge has no boot hook of its own yet - only root can add one - so after a
+reboot it has to be started again. That is the single reason the terminal is
+useless immediately after boot.
+
+**`--status` says listening but nothing connects.** Check on the device rather
+than trusting a command's exit status. This adbd does not propagate it:
+`adb shell 'exit 7'` returns 0 on the host, so `if adb shell '...'; then` is
+always true. The check has to happen host-side:
+
+```sh
+adb shell 'cat /proc/net/tcp' | grep -i ':1DE6 00000000:0000 0A'
+```
+
+**`--stop` does not stop it.** `toybox` has no `pkill`; the script scans
+`/proc/*/cmdline` for the bridge's command line and kills that pid. If it was
+started with a different port, that scan will not match.
+
+**Nothing at all is reachable after an `adb kill-server`.** Re-add the forward
+(`adb forward tcp:7654 tcp:7654`) if you want to reach the bridge from the host;
+the app on the phone talks to its own loopback and is unaffected.

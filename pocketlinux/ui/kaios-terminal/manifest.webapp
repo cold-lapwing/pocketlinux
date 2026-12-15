@@ -1,7 +1,7 @@
 {
   "name": "Terminal",
   "description": "Native shell terminal. Talks to a root command bridge on 127.0.0.1:7654.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "certified",
   "origin": "app://kaios-terminal.local",
   "launch_path": "/index.html",
