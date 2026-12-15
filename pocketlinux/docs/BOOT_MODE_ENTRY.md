@@ -1,9 +1,14 @@
 # Boot-mode entry on the JioPhone 2 (F20A / F300B)
 
-Status: key-combo EDL ruled out; fastboot route under test
-Last updated: 2026-12-10
+Status: **superseded** — EDL *is* reachable by holding UP+DOWN (verified on hardware)
+Last updated: 2026-12-13
 
-## 1. Why no button combination will ever reach EDL **[VERIFIED]**
+> **Correction (2026-12-13):** the "no key combination" conclusion below is
+> wrong for this unit. Power off, hold **UP+DOWN**, plug USB → `05c6:9008`;
+> reproduced repeatedly. See [EDL_PROGRESS.md](EDL_PROGRESS.md) for the current
+> state of EDL work. Section 1 is kept as history only.
+
+## 1. Why no button combination will ever reach EDL **[DISPROVEN — see banner]**
 
 The bootloader's download-mode path is stock LK code:
 

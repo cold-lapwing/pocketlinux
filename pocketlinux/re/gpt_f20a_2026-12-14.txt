@@ -1,0 +1,84 @@
+# F20A GPT — read from the device over EDL, 2026-12-14
+# JioPhone 2 F20A, MSM8905, HWID 0x000940e100000000
+# Path: firehose-deauther.py (no flags) -> edl.py --loader=uhwid_jio2_bssfix.mbn printgpt
+# Read-only: no partition was written.
+
+Qualcomm Sahara / Firehose Client V3.62 (c) B.Kerler 2018-2025.
+main - Using loader /tmp/opencode/prog/out/uhwid_jio2_bssfix.mbn ...
+main - Waiting for the device
+main - Device detected :)
+sahara - Protocol version: 2, Version supported: 1
+main - Mode detected: sahara
+sahara - 
+Version 0x2
+------------------------
+HWID:              0x000940e100000000 (MSM_ID:0x000940e1,OEM_ID:0x0000,MODEL_ID:0x0000)
+CPU detected:      "MSM8905"
+PK_HASH:           0x585a4f04deef19030f8198f3d46f432493ae3bb60f18b095e3780f5e82d7223a
+Serial:            0x1368e2f8
+
+sahara - Protocol version: 2, Version supported: 1
+sahara - Uploading loader /tmp/opencode/prog/out/uhwid_jio2_bssfix.mbn ...
+sahara - 32-Bit mode detected.
+sahara - Loader successfully uploaded.
+main - Trying to connect to firehose loader ...
+firehose - Nop succeeded.
+firehose - 
+firehose_client
+firehose_client - [LIB]: No --memory option set, we assume "UFS" as default ..., if it fails, try using "--memory" with "UFS","NAND" or "spinor" instead !
+firehose
+firehose - [LIB]: Memory type was set as UFS but device reported it is eMMC instead.
+firehose - TargetName=MSM8909
+firehose - MemoryName=eMMC
+firehose - Version=1
+firehose - Trying to read first storage sector...
+firehose
+firehose - [LIB]: Sector size in XML 4096 does not match disk sector size 512
+firehose - Running configure...
+firehose_client - Supported functions:
+-----------------
+configure,program,firmwarewrite,patch,setbootablestoragedrive,ufs,emmc,power,benchmark,read,getstorageinfo,getcrc16digest,getsha256digest,erase,peek,poke,nop,xml
+
+Parsing Lun 0:
+
+GPT Table:
+-------------
+modem:               Offset 0x0000000004000000, Length 0x0000000004000000, Flags 0x1000000000000000, UUID 63716d53-fbab-4b83-a9bf-121c601d0025, Type EFI_BASIC_DATA, Active False
+sbl1:                Offset 0x0000000008000000, Length 0x0000000000080000, Flags 0x0000000000000000, UUID 99b640ed-f880-8325-c586-76d9a2a5b2df, Type 0xdea0ba2c, Active False
+sbl1bak:             Offset 0x0000000008080000, Length 0x0000000000080000, Flags 0x0000000000000000, UUID 4978dcfa-aa59-1e5d-815e-b2139c3705cd, Type 0xdea0ba2c, Active False
+aboot:               Offset 0x0000000008100000, Length 0x0000000000100000, Flags 0x0000000000000000, UUID bce86b0e-70cc-4901-6009-f17339b1e03f, Type 0x400ffdcd, Active False
+abootbak:            Offset 0x0000000008200000, Length 0x0000000000100000, Flags 0x0000000000000000, UUID 3ac47667-219a-dceb-b9d2-e57ae7fe1c6f, Type 0x400ffdcd, Active False
+rpm:                 Offset 0x0000000008300000, Length 0x0000000000080000, Flags 0x0000000000000000, UUID 941a5963-a099-c059-bd1b-4777fa1671fd, Type 0x98df793, Active False
+rpmbak:              Offset 0x0000000008380000, Length 0x0000000000080000, Flags 0x0000000000000000, UUID 3923becb-97a2-91c5-05e0-49c875d39d05, Type 0x98df793, Active False
+tz:                  Offset 0x0000000008400000, Length 0x0000000000200000, Flags 0x0000000000000000, UUID d21c115b-0405-3804-4a79-673a72683b94, Type 0xa053aa7f, Active False
+tzbak:               Offset 0x0000000008600000, Length 0x0000000000200000, Flags 0x0000000000000000, UUID 6a94b6ee-7ceb-db9e-f21d-e212101d09b7, Type 0xa053aa7f, Active False
+devcfg:              Offset 0x0000000008800000, Length 0x0000000000040000, Flags 0x0000000000000000, UUID 767dbb52-2320-d909-8ea6-4edea62e44d1, Type 0xf65d4b16, Active False
+apdp:                Offset 0x0000000008840000, Length 0x0000000000040000, Flags 0x0000000000000000, UUID 142c9a02-8137-cee3-4a60-53f8298f8b25, Type 0xe6e98da2, Active False
+pad:                 Offset 0x0000000008880000, Length 0x0000000000100000, Flags 0x0000000000000000, UUID 0c77babe-c545-80db-40d0-a71e3e5ecef7, Type EFI_BASIC_DATA, Active False
+modemst1:            Offset 0x0000000008980000, Length 0x0000000000180000, Flags 0x0000000000000000, UUID 9d7a38ed-eb7a-9f4c-aa63-adfc0b34372f, Type 0xebbeadaf, Active False
+modemst2:            Offset 0x0000000008b00000, Length 0x0000000000180000, Flags 0x0000000000000000, UUID 32fe838e-f5ae-cb61-1e01-d77bc83e7e86, Type 0xa288b1f, Active False
+misc:                Offset 0x0000000008c80000, Length 0x0000000000100000, Flags 0x0000000000000000, UUID a1849553-fbc6-15bf-0afa-b21265c03054, Type 0x82acc91f, Active False
+fsc:                 Offset 0x0000000008d80000, Length 0x0000000000000400, Flags 0x0000000000000000, UUID 06730e39-7e56-cc0e-d179-50a53ccaf4ed, Type 0x57b90a16, Active False
+ssd:                 Offset 0x0000000008d80400, Length 0x0000000000002000, Flags 0x0000000000000000, UUID 2af5cb79-eab9-953f-97bd-f25194e15db1, Type 0x2c86e742, Active False
+splash:              Offset 0x0000000008d82400, Length 0x0000000000a00000, Flags 0x0000000000000000, UUID 2ad305be-f31f-dab2-9dbf-791ea218c417, Type 0x20117f86, Active False
+DDR:                 Offset 0x000000000c000000, Length 0x0000000000008000, Flags 0x1000000000000000, UUID 72781035-b0a6-e76d-0bb3-92bef3a2ee9c, Type 0x20a0c19c, Active False
+fsg:                 Offset 0x000000000c008000, Length 0x0000000000180000, Flags 0x1000000000000000, UUID 14e8ab3f-d3f0-18fa-f71d-c3880751aa9b, Type 0x638ff8e2, Active False
+sec:                 Offset 0x000000000c188000, Length 0x0000000000004000, Flags 0x1000000000000000, UUID ad592adb-6d45-754d-2923-a12b23476e1e, Type 0x303e6ac3, Active False
+boot:                Offset 0x000000000c18c000, Length 0x0000000002000000, Flags 0x1000000000000000, UUID 85e3ebbe-c430-61b2-2ef9-fc10c0976bea, Type 0x20117f86, Active False
+system:              Offset 0x000000000e18c000, Length 0x0000000032000000, Flags 0x1000000000000000, UUID 04b82eff-bced-787b-e841-b015a71b02c8, Type 0x97d7b011, Active False
+persist:             Offset 0x000000004018c000, Length 0x0000000002000000, Flags 0x1000000000000000, UUID b04fcff4-0128-2442-ecb4-ca779c60a2fa, Type 0x6c95e238, Active False
+usbmsc:              Offset 0x0000000044000000, Length 0x000000003e800000, Flags 0x0000000000000000, UUID f03ea7e9-0a04-1d2c-ce26-36b650c8f27d, Type 0x1b81e7e6, Active False
+cache:               Offset 0x0000000084000000, Length 0x0000000010000000, Flags 0x1000000000000000, UUID e2b9387d-9040-b43e-e719-9181ba39da66, Type 0x5594c694, Active False
+recovery:            Offset 0x0000000094000000, Length 0x0000000002000000, Flags 0x1000000000000000, UUID ffd6289e-3ae2-4848-1510-2c19306c53ac, Type 0x9d72d4e4, Active False
+devinfo:             Offset 0x0000000096000000, Length 0x0000000000100000, Flags 0x1000000000000000, UUID 09d32045-e86f-c351-6d89-180c4b37d858, Type 0x1b81e7e6, Active False
+keystore:            Offset 0x0000000098000000, Length 0x0000000000080000, Flags 0x0000000000000000, UUID 5317c6ec-bf67-a68a-2416-7971b72c6a0f, Type 0xde7d4029, Active False
+oem:                 Offset 0x0000000098080000, Length 0x0000000004000000, Flags 0x0000000000000000, UUID 8b87a710-6b31-4df6-2b0a-2d2622300c30, Type 0x7db6ac55, Active False
+config:              Offset 0x000000009c080000, Length 0x0000000000080000, Flags 0x0000000000000000, UUID b61477a7-20f5-e070-3134-3d4109ee1cfb, Type 0x91b72d4d, Active False
+cmnlib:              Offset 0x00000000a0000000, Length 0x0000000000040000, Flags 0x1000000000000000, UUID 774a02be-e1e7-0dc1-3786-d64b955dbb1e, Type 0x73471795, Active False
+cmnlibbak:           Offset 0x00000000a0040000, Length 0x0000000000040000, Flags 0x1000000000000000, UUID c091df44-8513-dc3c-3c12-31bb3581f188, Type 0x73471795, Active False
+keymaster:           Offset 0x00000000a0080000, Length 0x0000000000080000, Flags 0x1000000000000000, UUID 7aa089d3-1fa3-94a5-b303-3bff07519bf0, Type 0xe8b7cf6e, Active False
+keymasterbak:        Offset 0x00000000a0100000, Length 0x0000000000080000, Flags 0x1000000000000000, UUID fb2b06e2-19e7-f9ea-d981-a7695ac4cd97, Type 0xe8b7cf6e, Active False
+userdata:            Offset 0x00000000a4000000, Length 0x000000003dffbe00, Flags 0x0000000000000000, UUID cff8de70-247b-ba4e-c454-09718b62c972, Type 0x1b81e7e6, Active False
+
+Total disk size:0x00000000e2000000, sectors:0x0000000000710000
+
