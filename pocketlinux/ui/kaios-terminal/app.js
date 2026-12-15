@@ -389,10 +389,35 @@
     stream = '';
   }
 
+  /* ---- full screen ------------------------------------------------------
+   * The System app hides its status bar while the app document is full
+   * screen, which is the only way to get the whole 320x240. The request may
+   * need a user gesture on some builds, so it is retried on the first key. */
+
+  function onFullScreenChange() {
+    var fs = !!(document.mozFullScreen || document.fullscreenElement);
+    document.documentElement.classList.toggle('fs', fs);
+    if (fs) { out.scrollTop = out.scrollHeight; }
+  }
+
+  function goFullScreen() {
+    if (document.mozFullScreen || document.fullscreenElement) { return; }
+    var el = document.documentElement;
+    try {
+      if (el.mozRequestFullScreen) { el.mozRequestFullScreen(); }
+      else if (el.requestFullscreen) { el.requestFullscreen(); }
+    } catch (e) { /* ignore */ }
+  }
+
   /* ---- keys ------------------------------------------------------------- */
 
   function onKey(ev) {
     var key = ev.key;
+
+    /* First keypress is a guaranteed user gesture, which some builds require
+       before the full-screen request is honoured. Cheap: it returns early once
+       the document is already full screen. */
+    goFullScreen();
 
     /* Shift+Up / Shift+Down resize the text - Shift exists on the F20A
        keyboard, Ctrl does not. Ctrl is kept as an alias for builds that have
@@ -457,10 +482,14 @@
       if (c === 'r') { ev.preventDefault(); reconnect(); return; }
     }
 
-    /* Hardware keyboards normally give us the character here; preventing the
-       default keeps the hidden input empty. Builds that report keyCode 229 send
-       'Unidentified' instead and are caught by the input event below. */
-    if (!ev.ctrlKey && !ev.altKey && !ev.metaKey &&
+    /* Printable characters normally arrive through the input event below, and
+       handling them here as well typed every character twice ("l" -> "ll"),
+       because preventDefault() does not stop the character reaching the focused
+       field on this build. So this branch runs only while the field is NOT
+       focused - the two paths cannot both fire - which keeps the keyboard alive
+       if focus is ever lost to the IME or an early load. */
+    if (document.activeElement !== cmdEl &&
+        !ev.ctrlKey && !ev.altKey && !ev.metaKey &&
         typeof key === 'string' && key.length === 1) {
       ev.preventDefault();
       line += key;
@@ -499,11 +528,26 @@
   document.addEventListener('keydown', onKey, true);
   cmdEl.addEventListener('input', onInput);
   document.addEventListener('click', focusCmd);
+  document.addEventListener('mozfullscreenchange', onFullScreenChange);
+  document.addEventListener('fullscreenchange', onFullScreenChange);
+  window.addEventListener('resize', function () {
+    out.scrollTop = out.scrollHeight;
+  });
 
   setStatus('offline', 'warn');
   buildMenu();
   loadSize();
   showHelp();
   focusCmd();
+  goFullScreen();
   connect();
+
+  /* The hidden field needs focus for text entry, and the app window may not be
+     focusable the instant the script runs. Keep nudging it for the first few
+     seconds, then leave it alone. */
+  var focusTries = 0;
+  (function ensureFocus() {
+    if (document.activeElement !== cmdEl) { focusCmd(); }
+    if (++focusTries < 16) { setTimeout(ensureFocus, 300); }
+  })();
 })();

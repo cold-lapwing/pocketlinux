@@ -43,6 +43,10 @@ body {
 
 * { outline: none; }
 
+/* The system status bar overlays the top of the window until the app asks for
+   full screen; the System app listens for mozfullscreenchange and hides it.
+   Without full screen the reserved strip has to stay, or the first line of
+   output sits underneath the clock. */
 #root {
   position: absolute;
   top: var(--statusbar-height);
@@ -51,6 +55,10 @@ body {
   right: 0;
   display: flex;
   flex-direction: column;
+}
+
+html.fs #root {
+  top: 0;
 }
 
 /* ---- output ---------------------------------------------------------- */

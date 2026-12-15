@@ -73,9 +73,21 @@ To keep it across boots, append to `/system/etc/init.qcom.post_boot.sh`:
 The F20A has no Ctrl key, so nothing depends on one - the menu is the reliable
 path and `Shift+Up` / `Shift+Down` the shortcut.
 
+Text entry goes through exactly one path: the `input` event on a hidden field.
+Handling printable keys in `keydown` as well typed every character twice on this
+build (`l` produced `ll`), because `preventDefault()` there does not stop the
+character from reaching the focused input. `keydown` is therefore limited to keys
+that never produce text: Enter, soft keys, Backspace, arrows.
+
 The theme is monochrome: black background, white text, grey for hints. State is
 carried by the words in the middle softkey slot (`offline`, `connecting`,
 `shell uid=2000`, `root shell`), not by colour.
+
+The app asks for full screen on start, so the system status bar is hidden and
+the whole 320x240 belongs to the terminal. It is asked again on the first
+keypress, because some builds only honour the request from a user gesture; if it
+is ever refused, the layout falls back to reserving the status bar strip instead
+of drawing under the clock.
 
 ## Limits
 
