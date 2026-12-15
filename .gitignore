@@ -1,2 +1,17 @@
 /LYF-F300B-001-01-54-100521_RepairMyMobile/
 *.rar
+
+# Firmware, loaders and third-party app bundles stay out of the repository.
+# `re/` keeps text extracts only; provenance lives in docs/ARTIFACTS.md.
+*.mbn
+*.img
+*.bin
+*.zip
+/omnijb-final/
+
+# Build output from the device apps.
+pocketlinux/ui/*/out/
+
+# Python bytecode from the scripts/ tools.
+__pycache__/
+*.pyc
