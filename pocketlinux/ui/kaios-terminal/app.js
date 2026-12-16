@@ -1,16 +1,24 @@
 'use strict';
 
 /*
- * KaiOS Terminal - front end for the root command bridge.
+ * KaiOS Terminal - front end for a root command bridge.
  *
- * A certified app runs in a content process and has no access to nsIProcess,
- * so it cannot spawn anything itself. Execution is delegated to a bridge that
- * listens on loopback and runs a shell per connection:
+ * A content process cannot spawn processes, so execution is delegated to a
+ * bridge that listens on loopback and runs a shell per connection:
  *
  *     toybox nc -s 127.0.0.1 -p 7654 -L /system/bin/sh
  *
- * Started as root, every connection is a root shell. Started as `shell`, the
- * terminal still works, just unprivileged - the status line tells you which.
+ * Two ways to get that bridge running, tried in this order:
+ *
+ *  1. navigator.engmodeExtension.startUniversalCommand(). A certified app with
+ *     the engmode-extension permission can ask the browser parent (which runs
+ *     as uid 0) to run a command. This is the same primitive Wallace Toolbox
+ *     and Affe Null's Terminal use; here it needs nothing but toybox, so it
+ *     works without busybox or a PC.
+ *  2. An already running bridge (started at boot from /system, or by hand).
+ *
+ * Whoever started the bridge owns the shell: started as root, every connection
+ * is a root shell. The status line reports the uid that answered.
  */
 
 (function () {
@@ -18,15 +26,76 @@
   var PORT = 7654;
   var MAX_LINES = 400;
   var HELP = [
-    'kaios terminal',
-    'bridge: 127.0.0.1:' + PORT + ' (loopback only)',
-    'start it as root:  sh /system/etc/termd.sh &',
+    'kaios terminal 1.3.0',
+    'the app starts its own root shell on 127.0.0.1:' + PORT + ';',
+    'no pc, no busybox, nothing written to /system.',
     'enter or soft-left runs the line, up/down walks history,',
-    'shift-up / shift-down resizes the text, ctrl-l clears,',
-    'soft-right opens the menu (text size, clear, reconnect, exit).'
+    'shift-up / shift-down resizes the text,',
+    'soft-right opens the menu (start root shell, text size,',
+    'clear, reconnect, exit).'
   ];
 
   var RETRY_MS = 4000;
+
+  /* ---- privileged start -------------------------------------------------
+   * engmodeExtension is exposed by the browser parent, which runs as uid 0,
+   * and startUniversalCommand() runs a shell command there. It is the same
+   * call Wallace Toolbox and Affe Null's Terminal use; the difference is that
+   * this one only needs toybox (present in every KaiOS build), so it works
+   * without busybox and without a PC.
+   *
+   * Only apps holding the engmode-extension permission see the object at all,
+   * so a build without it lands in the fallback path and can still attach to
+   * a bridge that was started some other way. */
+
+  /* Two forms, tried in order. `setsid` detaches the bridge from the shell
+     that starts it, which is what keeps it alive after that shell exits (a
+     bare `nohup ... &` was measured to die when its session is torn down). The
+     second form covers a spawner that is already a session leader, where
+     setsid() fails with EPERM but nothing kills the process group either. */
+  var NC = '/system/bin/toybox nc -s ' + HOST + ' -p ' + PORT + ' -L /system/bin/sh';
+  var BRIDGE_CMDS = [
+    'setsid ' + NC + ' </dev/null >/dev/null 2>&1 &',
+    'nohup ' + NC + ' </dev/null >/dev/null 2>&1 &'
+  ];
+  var BRIDGE_HINT = NC + ' &';
+
+  /* How many times we have asked the system to start the bridge; also picks
+     which of BRIDGE_CMDS to send next. */
+  var startTries = 0;
+
+  function engmode() {
+    try {
+      return navigator.engmodeExtension || navigator.kaiosExtension || null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function startBridge() {
+    var ext = engmode();
+    if (!ext) {
+      sys('this build does not expose the privileged extension,');
+      sys('so the shell has to be listening already:');
+      sys('  ' + BRIDGE_HINT);
+      return false;
+    }
+    var cmd = BRIDGE_CMDS[Math.min(startTries, BRIDGE_CMDS.length - 1)];
+    try {
+      var req = ext.startUniversalCommand(cmd, true);
+      /* Fire and forget: the callback reports the exit status of the command
+         that started the bridge, never the bridge itself. */
+      if (req) {
+        req.onsuccess = function () { /* it returned */ };
+        req.onerror = function () { sys('the system refused to run it'); };
+      }
+      sys('starting a root shell on ' + HOST + ':' + PORT + ' ...');
+      return true;
+    } catch (e) {
+      sys('could not ask for a root shell: ' + e);
+      return false;
+    }
+  }
 
   /* Terminal text sizes, smallest first. Stored as rem because the stock CSS
      pins the root font to 10px, so 1.05rem ~= 10.5px on the 320x240 panel. */
@@ -113,6 +182,12 @@
    * that is not "run this line" therefore lives in this menu. */
 
   var MENU = [
+    { label: 'start root shell', run: function () {
+        startTries = 0;
+        if (!startBridge()) { reconnect(); return; }
+        /* nc needs a moment to bind before a connect can succeed. */
+        setTimeout(reconnect, 1500);
+      } },
     { label: 'text bigger', keep: true, run: function () { stepSize(1); } },
     { label: 'text smaller', keep: true, run: function () { stepSize(-1); } },
     { label: 'clear screen', run: function () { clearScreen(); } },
@@ -325,20 +400,26 @@
   }
 
   /* The bridge may be started long after the app (or restarted underneath it),
-     so keep looking while the app is open instead of needing a manual retry. */
+     so keep looking while the app is open instead of needing a manual retry.
+     When nothing answers, ask the parent process for a root shell first - that
+     is what makes the app usable with no PC in the loop. */
   function scheduleRetry() {
     if (retryTimer || !up) { return; }
+    var asked = false;
+    if (startTries < 2) {
+      asked = startBridge();
+      startTries++;
+    }
     retryTimer = setTimeout(function () {
       retryTimer = null;
       connect();
-    }, RETRY_MS);
+    }, asked ? 1500 : RETRY_MS);
   }
 
   function offlineHint() {
     if (hinted) { return; }
     hinted = true;
-    sys('no bridge on ' + HOST + ':' + PORT + ' - retrying every ' + (RETRY_MS / 1000) + 's');
-    sys('start it as root:  sh /system/etc/termd.sh &');
+    sys('nothing on ' + HOST + ':' + PORT + ' yet');
   }
 
   function reconnect() {
@@ -346,6 +427,7 @@
     sock = null;
     connected = false;
     hinted = false;
+    startTries = 0;
     if (retryTimer) { clearTimeout(retryTimer); retryTimer = null; }
     connect();
   }
