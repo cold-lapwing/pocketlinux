@@ -68,6 +68,9 @@ cp "$src" /data/local/tmp/$stage
 chmod 644 /data/local/tmp/$stage
 EOS
   adb pull "/data/local/tmp/$stage" "$dst" >/dev/null 2>&1 || die "could not pull $src"
+  bridge <<EOS >/dev/null
+rm -f /data/local/tmp/$stage
+EOS
 }
 
 # Push a file in as root: adb lands it in /data/local/tmp, the bridge moves it.
