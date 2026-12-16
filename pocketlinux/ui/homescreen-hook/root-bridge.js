@@ -2,7 +2,9 @@
  *
  * The homescreen is launched by the system at boot, before anyone touches the
  * phone, which makes it the one place in a KaiOS app lifecycle that runs on its
- * own. Registered as app://launchermod.gaiamobile.org with role "homescreen".
+ * own. Which app that is comes from the `homescreen.manifestURL` setting - in
+ * this project it is the stock app://launcher.gaiamobile.org, patched in place
+ * under /data/local/webapps so that nothing has to be installed.
  *
  * How a certified app gets root without a PC: a manifest of type "certified"
  * that holds the engmode-extension permission is shown
